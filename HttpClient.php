@@ -374,7 +374,8 @@ EOF;
             $request_exec = curl_exec($this->curl);
 
             if ($request_exec === false) {
-                throw new HttpException("HttpClient Error: " . curl_errno($this->curl) . " " . curl_error($this->curl));
+                $errno = curl_errno($this->curl);
+                throw new HttpException("HttpClient Error: " . $errno . " " . curl_error($this->curl), $errno);
             }
 
             $result =  new HttpResponse($this->curl, $headers, $request_exec);
